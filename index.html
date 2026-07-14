@@ -1,0 +1,116 @@
+<!-- SECURE GATEKEEPER START -->
+<script>
+  if (sessionStorage.getItem("authenticated") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+<!-- SECURE GATEKEEPER END -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MLB - My Link Library</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-955 bg-slate-950 text-slate-100 min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+
+  <div class="max-w-xl mx-auto space-y-6">
+    
+    <!-- Title Section -->
+    <div class="text-center space-y-1">
+      <h1 class="text-3xl font-extrabold text-slate-50">MLB - <span class="text-teal-400">My Link Library</span></h1>
+      <p class="text-xs text-teal-500 uppercase tracking-widest font-bold">Central Resource Directory</p>
+    </div>
+
+    <!-- Main Ingestion Card -->
+    <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-xl p-6 sm:p-8 space-y-5">
+      <form id="saveForm" class="space-y-4" onsubmit="event.preventDefault(); saveItem();">
+        
+        <!-- Category Dropdown Selector (Optional) -->
+        <div>
+          <label for="category" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Group / Category Classification (Optional)</label>
+          <select id="category" class="w-full text-sm text-slate-100 font-semibold rounded-lg border border-slate-700 p-2.5 bg-slate-950 focus:ring-2 focus:ring-teal-500 outline-none">
+            <option value="" class="text-slate-500">-- Choose Category Group (Optional) --</option>
+            <option value="Credentials">Credentials & Portals</option>
+            <option value="Research">Research & Clinical Reference</option>
+            <option value="Entertainment">Entertainment & Media</option>
+            <option value="Utility">Software & Utilities</option>
+            <option value="Social">Social Media Channels</option>
+          </select>
+        </div>
+
+        <!-- Resource Title (ONLY REQUIRED FIELD) -->
+        <div>
+          <label for="title" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Resource Title / Name <span class="text-red-400">*</span></label>
+          <input type="text" id="title" required class="w-full text-sm text-slate-100 font-semibold rounded-lg border border-slate-700 p-2.5 bg-slate-950 focus:ring-2 focus:ring-teal-500 outline-none" placeholder="e.g., Clinical Database Core">
+        </div>
+
+        <!-- Target Web Link (Optional) -->
+        <div>
+          <label for="link" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Target Web Link (URL) (Optional)</label>
+          <input type="url" id="link" class="w-full text-sm text-slate-100 font-semibold rounded-lg border border-slate-700 p-2.5 bg-slate-950 focus:ring-2 focus:ring-teal-500 outline-none" placeholder="https://example.com">
+        </div>
+
+        <!-- Command Prompts / Custom Text Snippets (Optional) -->
+        <div>
+          <label for="cmdPrompts" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Command Prompts / Custom Text Snippets (Optional)</label>
+          <textarea id="cmdPrompts" rows="4" class="w-full text-xs text-emerald-400 font-mono rounded-lg border border-slate-700 p-2.5 bg-slate-950 focus:ring-2 focus:ring-teal-500 outline-none placeholder-slate-600" placeholder="Paste command prompts, terminal commands, script blocks, or custom paragraph texts here..."></textarea>
+        </div>
+
+        <!-- Access Password (Optional) -->
+        <div>
+          <label for="password" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Access Password (Optional)</label>
+          <input type="text" id="password" class="w-full text-sm text-slate-100 font-semibold rounded-lg border border-slate-700 p-2.5 bg-slate-950 focus:ring-2 focus:ring-teal-500 outline-none" placeholder="••••••••">
+        </div>
+
+        <!-- Address / Remarks (Optional) -->
+        <div>
+          <label for="address" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Address / Clinical Notes (Optional)</label>
+          <textarea id="address" rows="3" class="w-full text-sm text-slate-100 font-medium rounded-lg border border-slate-300 border-slate-700 p-2.5 bg-slate-950 focus:ring-2 focus:ring-teal-500 outline-none placeholder-slate-500" placeholder="Physical location coordinates, routing details, or contextual notes..."></textarea>
+        </div>
+
+        <!-- Submission Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
+          <button type="submit" class="w-full bg-teal-600 hover:bg-teal-500 text-slate-950 font-bold py-3 rounded-lg shadow-sm transition text-sm">
+            Save Record Entry
+          </button>
+          <button type="button" onclick="window.location.href='database.html'" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-3 rounded-lg border border-slate-700 transition text-sm">
+            Open Directory Database
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    function saveItem() {
+      const category = document.getElementById("category").value;
+      const title = document.getElementById("title").value.trim();
+      const link = document.getElementById("link").value.trim();
+      const cmdPrompts = document.getElementById("cmdPrompts").value;
+      const password = document.getElementById("password").value;
+      const address = document.getElementById("address").value.trim();
+
+      let items = JSON.parse(localStorage.getItem("mlbData")) || [];
+      
+      const item = {
+        category: category || "Uncategorized",
+        title: title,
+        link: link || "N/A",
+        cmdPrompts: cmdPrompts || "No commands/scripts logged.",
+        password: password || "N/A",
+        address: address || "No auxiliary notes."
+      };
+      
+      items.push(item);
+      localStorage.setItem("mlbData", JSON.stringify(items));
+      
+      alert("Directory Record Saved successfully!");
+      document.getElementById("saveForm").reset();
+    }
+  </script>
+</body>
+</html>
